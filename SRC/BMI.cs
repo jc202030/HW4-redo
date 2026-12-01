@@ -20,6 +20,8 @@ public class BMICalculator
     private const double OverweightCutoff = 25;
     private const double ObeseCutoff = 30;
 
+    private const string InvalidMeasurements = "Invalid measurements";
+
     public void Calculate(Person person)
     {
         if (person == null)
@@ -50,18 +52,18 @@ public class BMICalculator
         if (person.UnitSystem == "Metric")
         {
             if (double.IsNaN(person.Height) || person.Height < MinMetricHeight || person.Height > MaxMetricHeight)
-                return "Invalid measurements";
+                return InvalidMeasurements;
 
             if (double.IsNaN(person.Weight) || person.Weight < MinMetricWeight || person.Weight > MaxMetricWeight)
-                return "Invalid measurements";
+                return InvalidMeasurements;
         }
         else if (person.UnitSystem == "Imperial")
         {
             if (person.Height < MinImperialHeight || person.Height > MaxImperialHeight)
-                return "Invalid measurements";
+                return InvalidMeasurements;
 
             if (person.Weight < MinImperialWeight || person.Weight > MaxImperialWeight)
-                return "Invalid measurements";
+                return InvalidMeasurements;
         }
         else
         {
