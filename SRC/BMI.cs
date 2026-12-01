@@ -52,7 +52,7 @@ public class BMICalculator
             if (double.IsNaN(person.Height) || person.Height < MinMetricHeight || person.Height > MaxMetricHeight)
                 return "Invalid measurements";
 
-            if (person.Weight < MinMetricWeight || person.Weight > MaxMetricWeight)
+            if (double.IsNaN(person.Weight) || person.Weight < MinMetricWeight || person.Weight > MaxMetricWeight)
                 return "Invalid measurements";
         }
         else if (person.UnitSystem == "Imperial")

@@ -124,6 +124,12 @@ public class BMICalcTests
         var person = new Person("Alex", double.NaN, 90, "Metric");
         Assert.Equal("Invalid measurements", Run(person));
     }
+      [Fact]
+    public void RejectsNaNWeight()
+    {
+        var person = new Person("Alex", 180, double.NaN, "Metric");
+        Assert.Equal("Invalid measurements", Run(person));
+    }
 
 
 }
