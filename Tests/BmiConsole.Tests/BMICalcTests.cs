@@ -14,7 +14,7 @@ public class BMICalcTests
         try
         {
             Console.SetOut(output);
-            new BMICalculator().Calculate(person);
+            new BMICalculator().CalculateAndDisplay(person);
             return output.ToString().Replace("\r\n", "\n").Trim();
         }
         finally
@@ -115,7 +115,7 @@ public class BMICalcTests
     public void NullPersonThrowsArgumentNullException()
     {
         var calculator = new BMICalculator();
-        Assert.Throws<ArgumentNullException>(() => calculator.Calculate(null!));
+        Assert.Throws<ArgumentNullException>(() => calculator.CalculateAndDisplay(null!));
     }
 
     [Fact]

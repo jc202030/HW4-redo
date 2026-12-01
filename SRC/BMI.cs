@@ -22,7 +22,7 @@ public class BMICalculator
 
     private const string InvalidMeasurements = "Invalid measurements";
 
-    public void Calculate(Person person)
+    public void CalculateAndDisplay(Person person)
     {
         if (person == null)
             throw new ArgumentNullException(nameof(person));
